@@ -7,7 +7,8 @@ import java.util.Set;
 
 enum Command
 {
-	FAKE_MESSAGE(true, "fakepm", "mockpm");
+	FAKE_MESSAGE(true, "ppout", "ppfake", "ppmock"),
+	ALERT(true, "ppalert");
 
 	private static final Map<String, Command> BY_ALIAS = new HashMap<>();
 
