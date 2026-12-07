@@ -4,9 +4,11 @@ import com.google.inject.Provides;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
+import net.runelite.api.GameState;
 import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.CommandExecuted;
+import net.runelite.api.events.GameStateChanged;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -32,6 +34,9 @@ public class PrivatePlusPlugin extends Plugin
 	private UnreadMessages unreadMessages;
 
 	@Inject
+	private PrivateTabAlert privateTabAlert;
+
+	@Inject
 	private SplitChatVisibility splitChatVisibility;
 
 	@Inject
@@ -42,6 +47,10 @@ public class PrivatePlusPlugin extends Plugin
 	{
 		clientThread.invoke(() ->
 		{
+			if (unreadMessages.getCount() > 0)
+			{
+				privateTabAlert.stop();
+			}
 			splitChatVisibility.restore();
 			unreadMessages.clear();
 		});
@@ -51,7 +60,18 @@ public class PrivatePlusPlugin extends Plugin
 	public void onBeforeRender(BeforeRender beforeRender)
 	{
 		splitChatVisibility.update();
-		if (splitChatVisibility.isPeeking())
+		if (splitChatVisibility.isPeeking() && unreadMessages.getCount() > 0)
+		{
+			unreadMessages.clear();
+			privateTabAlert.stop();
+		}
+	}
+
+	@Subscribe
+	public void onGameStateChanged(GameStateChanged gameStateChanged)
+	{
+		// Only clear on logout; hopping worlds should not reset
+		if (gameStateChanged.getGameState() == GameState.LOGIN_SCREEN)
 		{
 			unreadMessages.clear();
 		}
@@ -71,7 +91,15 @@ public class PrivatePlusPlugin extends Plugin
 			return;
 		}
 
-		unreadMessages.handle(chatMessage);
+		if (!unreadMessages.handle(chatMessage) || config.indicatorStyle() != IndicatorStyle.FLASH)
+		{
+			return;
+		}
+
+		if (config.reflash() || !privateTabAlert.isActive())
+		{
+			privateTabAlert.start();
+		}
 	}
 
 	@Provides

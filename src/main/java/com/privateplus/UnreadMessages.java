@@ -17,15 +17,16 @@ class UnreadMessages
 	@Getter
 	private int count;
 
-	void handle(ChatMessage chatMessage)
+	boolean handle(ChatMessage chatMessage)
 	{
 		if (!isCounted(chatMessage.getType()))
 		{
-			return;
+			return false;
 		}
 
 		count++;
 		log.debug("Unread messages: {}", count);
+		return true;
 	}
 
 	void clear()
@@ -46,8 +47,6 @@ class UnreadMessages
 			case PRIVATECHAT:
 			case MODPRIVATECHAT:
 				return true;
-			case PRIVATECHATOUT:
-				return config.countOutgoing();
 			case LOGINLOGOUTNOTIFICATION:
 				return config.countLoginLogout();
 			default:

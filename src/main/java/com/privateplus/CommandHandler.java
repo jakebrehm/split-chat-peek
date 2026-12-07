@@ -1,15 +1,16 @@
 package com.privateplus;
 
 import java.util.Arrays;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeSet;
 import javax.inject.Inject;
 import javax.inject.Named;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.events.CommandExecuted;
-import net.runelite.api.gameval.InterfaceID;
-import net.runelite.api.gameval.VarClientID;
-import net.runelite.api.widgets.Widget;
+import net.runelite.client.util.Text;
 
 @Slf4j
 class CommandHandler
@@ -21,8 +22,8 @@ class CommandHandler
 	@Named("developerMode")
 	private boolean developerMode;
 
-	private static final int CHAT_ALERT_SCRIPT = 182;
-	private static final int PRIVATE_TAB_INDEX = 3;
+	@Inject
+	private PrivateTabAlert privateTabAlert;
 
 	void handle(CommandExecuted commandExecuted)
 	{
@@ -56,8 +57,7 @@ class CommandHandler
 	{
 		if (arguments.length < 2)
 		{
-			String usage = "Usage: ::" + alias + " <name> <message>";
-			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", usage, null);
+			sendUsage(alias, "<name> <message>");
 			return;
 		}
 
@@ -69,37 +69,27 @@ class CommandHandler
 
 	private void setPrivateAlert(String alias, String[] arguments)
 	{
-		if (arguments.length < 1)
+		Map<String, Runnable> subcommands = Map.of(
+			"start", privateTabAlert::start,
+			"stop", privateTabAlert::stop
+		);
+
+		String subcommand = arguments.length > 0 ? arguments[0].toLowerCase(Locale.ROOT) : "";
+		Runnable action = subcommands.get(subcommand);
+		if (action == null)
 		{
-			String usage = "Usage: ::" + alias + " [start | stop]";
-			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", usage, null);
+			// TreeSet sorts names so the usage order is stable
+			String options = String.join(" | ", new TreeSet<>(subcommands.keySet()));
+			sendUsage(alias, "<" + options + ">");
 			return;
 		}
 
-		// Start flash script
-		if (arguments[0].equalsIgnoreCase("start"))
-		{
-			runPrivateAlert(249);
-			return;
-		}
-
-		if (arguments[0].equalsIgnoreCase("stop"))
-		{
-			runPrivateAlert(0);
-			return;
-		}
+		action.run();
 	}
 
-	private void runPrivateAlert(int value)
+	private void sendUsage(String alias, String syntax)
 	{
-		Widget privateTabGraphic = client.getWidget(InterfaceID.Chatbox.CHAT_PRIVATE_GRAPHIC);
-		if (privateTabGraphic == null)
-		{
-			return;
-		}
-
-		client.setVarcIntValue(VarClientID.CHAT_ALERT_PRIVATE, value);
-		privateTabGraphic.setOnTimerListener(CHAT_ALERT_SCRIPT, PRIVATE_TAB_INDEX);
-		privateTabGraphic.setHasListener(true);
+		String usage = "Usage: ::" + alias + " " + syntax;
+		client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", Text.escapeJagex(usage), null);
 	}
 }

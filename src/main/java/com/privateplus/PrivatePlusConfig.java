@@ -8,20 +8,31 @@ import net.runelite.client.config.ConfigItem;
 public interface PrivatePlusConfig extends Config
 {
 	@ConfigItem(
-		keyName = "countOutgoing",
-		name = "Count sent messages",
-		description = "Your own sent private messages also count as unread",
+		keyName = "indicatorStyle",
+		name = "Unread indicator",
+		description = "How the Private tab shows unread private messages",
+		position = 0
+	)
+	default IndicatorStyle indicatorStyle()
+	{
+		return IndicatorStyle.FLASH;
+	}
+
+	@ConfigItem(
+		keyName = "reflash",
+		name = "Re-flash on new message",
+		description = "Restart the flash for every new message, even if the Private tab is already lit",
 		position = 1
 	)
-	default boolean countOutgoing()
+	default boolean reflash()
 	{
-		return false;
+		return true;
 	}
 
 	@ConfigItem(
 		keyName = "countLoginLogout",
-		name = "Count login/logout notices",
-		description = "Friends' login/logout notices also count as unread",
+		name = "Include login/logout notices",
+		description = "Friends' login/logout notices count as unread and flash the Private tab",
 		position = 2
 	)
 	default boolean countLoginLogout()
