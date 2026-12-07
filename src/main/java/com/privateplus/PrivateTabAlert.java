@@ -19,14 +19,14 @@ class PrivateTabAlert
 	@Inject
 	private Client client;
 
-	void start()
+	boolean start()
 	{
-		run(ALERT_START);
+		return run(ALERT_START);
 	}
 
-	void stop()
+	boolean stop()
 	{
-		run(ALERT_STOP);
+		return run(ALERT_STOP);
 	}
 
 	boolean isActive()
@@ -34,16 +34,17 @@ class PrivateTabAlert
 		return client.getVarcIntValue(VarClientID.CHAT_ALERT_PRIVATE) != ALERT_STOP;
 	}
 
-	private void run(int value)
+	private boolean run(int value)
 	{
 		Widget privateTabGraphic = client.getWidget(InterfaceID.Chatbox.CHAT_PRIVATE_GRAPHIC);
 		if (privateTabGraphic == null)
 		{
-			return;
+			return false;
 		}
 
 		client.setVarcIntValue(VarClientID.CHAT_ALERT_PRIVATE, value);
 		privateTabGraphic.setOnTimerListener(CHAT_ALERT_SCRIPT, PRIVATE_TAB_INDEX);
 		privateTabGraphic.setHasListener(true);
+		return true;
 	}
 }

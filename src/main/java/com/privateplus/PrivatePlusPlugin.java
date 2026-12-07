@@ -42,6 +42,8 @@ public class PrivatePlusPlugin extends Plugin
 	@Inject
 	private CommandHandler commandHandler;
 
+	private boolean hopping;
+
 	@Override
 	protected void shutDown() throws Exception
 	{
@@ -70,6 +72,26 @@ public class PrivatePlusPlugin extends Plugin
 	@Subscribe
 	public void onGameStateChanged(GameStateChanged gameStateChanged)
 	{
+		switch (gameStateChanged.getGameState())
+		{
+			case LOGIN_SCREEN:
+				hopping = false;
+				unreadMessages.clear();
+				break;
+			case HOPPING:
+				hopping = true;
+				break;
+			case LOGGED_IN:
+				if (hopping)
+				{
+					hopping = false;
+					relightAfterHop();
+				}
+				break;
+		}
+
+
+
 		// Only clear on logout; hopping worlds should not reset
 		if (gameStateChanged.getGameState() == GameState.LOGIN_SCREEN)
 		{
@@ -106,5 +128,18 @@ public class PrivatePlusPlugin extends Plugin
 	PrivatePlusConfig provideConfig(ConfigManager configManager)
 	{
 		return configManager.getConfig(PrivatePlusConfig.class);
+	}
+
+	private void relightAfterHop()
+	{
+		clientThread.invokeLater(() ->
+		{
+			if (unreadMessages.getCount() == 0 || config.indicatorStyle() != IndicatorStyle.FLASH)
+			{
+				return true;
+			}
+
+			return privateTabAlert.start();
+		});
 	}
 }
