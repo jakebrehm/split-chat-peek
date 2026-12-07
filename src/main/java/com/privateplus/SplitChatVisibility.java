@@ -36,8 +36,8 @@ class SplitChatVisibility
 		else
 		{
 			peeking = false;
-			if (!splitChat.isSelfHidden())
 			// isSelfHidden instead of isHidden to avoid overriding hiding via in-game settings
+			if (!splitChat.isSelfHidden())
 			{
 				splitChat.setHidden(true);
 				hiddenByPlugin = true;
@@ -61,12 +61,12 @@ class SplitChatVisibility
 	}
 
 	private boolean isHoveringPrivateTab()
-    {
-        Widget privateTab = getPrivateTab();
+	{
+		Widget privateTab = getPrivateTab();
 		return privateTab != null
 			&& !privateTab.isHidden()
 			&& privateTab.contains(client.getMouseCanvasPosition());
-    }
+	}
 
 	private boolean hasVisibleMessages(Widget splitChat)
 	{
