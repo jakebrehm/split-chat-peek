@@ -1,11 +1,11 @@
-package com.example;
+package com.privateplus;
 
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 
-@ConfigGroup("example")
-public interface ExampleConfig extends Config
+@ConfigGroup("privateplus")
+public interface PrivatePlusConfig extends Config
 {
 	@ConfigItem(
 		keyName = "greeting",
