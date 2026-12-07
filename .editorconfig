@@ -1,5 +1,9 @@
 root = true
 
+[*]
+trim_trailing_whitespace = true
+insert_final_newline = true
+
 [*.java]
 indent_style = tab
 indent_size = 4
@@ -10,6 +14,10 @@ ij_java_block_brace_style = next_line
 ij_java_else_on_new_line = true
 ij_java_catch_on_new_line = true
 ij_java_finally_on_new_line = true
+ij_java_imports_layout = *,$*
+ij_java_class_count_to_use_import_on_demand = 999
+ij_java_names_count_to_use_import_on_demand = 999
+ij_java_keep_indents_on_empty_lines = false
 
 [src/test/resources/logback-test.xml]
 indent_style = tab
