@@ -28,15 +28,4 @@ public interface PrivatePlusConfig extends Config
 	{
 		return true;
 	}
-
-	@ConfigItem(
-		keyName = "countLoginLogout",
-		name = "Include login/logout notices",
-		description = "Friends' login/logout notices count as unread and flash the Private tab",
-		position = 2
-	)
-	default boolean countLoginLogout()
-	{
-		return false;
-	}
 }

@@ -1,6 +1,5 @@
 package com.privateplus;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -11,9 +10,6 @@ import net.runelite.api.events.ChatMessage;
 @Singleton
 class UnreadMessages
 {
-	@Inject
-	private PrivatePlusConfig config;
-
 	@Getter
 	private int count;
 
@@ -42,15 +38,6 @@ class UnreadMessages
 
 	private boolean isCounted(ChatMessageType type)
 	{
-		switch (type)
-		{
-			case PRIVATECHAT:
-			case MODPRIVATECHAT:
-				return true;
-			case LOGINLOGOUTNOTIFICATION:
-				return config.countLoginLogout();
-			default:
-				return false;
-		}
+		return type == ChatMessageType.PRIVATECHAT || type == ChatMessageType.MODPRIVATECHAT;
 	}
 }

@@ -89,14 +89,6 @@ public class PrivatePlusPlugin extends Plugin
 				}
 				break;
 		}
-
-
-
-		// Only clear on logout; hopping worlds should not reset
-		if (gameStateChanged.getGameState() == GameState.LOGIN_SCREEN)
-		{
-			unreadMessages.clear();
-		}
 	}
 
 	@Subscribe
