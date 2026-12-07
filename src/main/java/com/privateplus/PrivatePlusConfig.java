@@ -8,12 +8,24 @@ import net.runelite.client.config.ConfigItem;
 public interface PrivatePlusConfig extends Config
 {
 	@ConfigItem(
-		keyName = "greeting",
-		name = "Welcome Greeting",
-		description = "The message to show to the user when they login"
+		keyName = "countOutgoing",
+		name = "Count sent messages",
+		description = "Your own sent private messages also count as unread",
+		position = 1
 	)
-	default String greeting()
+	default boolean countOutgoing()
 	{
-		return "Hello";
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "countLoginLogout",
+		name = "Count login/logout notices",
+		description = "Friends' login/logout notices also count as unread",
+		position = 2
+	)
+	default boolean countLoginLogout()
+	{
+		return false;
 	}
 }

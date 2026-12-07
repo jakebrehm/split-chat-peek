@@ -5,6 +5,7 @@ import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.events.BeforeRender;
+import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.CommandExecuted;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
@@ -28,6 +29,9 @@ public class PrivatePlusPlugin extends Plugin
 	private ClientThread clientThread;
 
 	@Inject
+	private UnreadMessages unreadMessages;
+
+	@Inject
 	private SplitChatVisibility splitChatVisibility;
 
 	@Inject
@@ -36,19 +40,38 @@ public class PrivatePlusPlugin extends Plugin
 	@Override
 	protected void shutDown() throws Exception
 	{
-		clientThread.invoke(splitChatVisibility::restore);
+		clientThread.invoke(() ->
+		{
+			splitChatVisibility.restore();
+			unreadMessages.clear();
+		});
 	}
 
 	@Subscribe
 	public void onBeforeRender(BeforeRender beforeRender)
 	{
 		splitChatVisibility.update();
+		if (splitChatVisibility.isPeeking())
+		{
+			unreadMessages.clear();
+		}
 	}
 
 	@Subscribe
 	public void onCommandExecuted(CommandExecuted commandExecuted)
 	{
 		commandHandler.handle(commandExecuted);
+	}
+
+	@Subscribe
+	public void onChatMessage(ChatMessage chatMessage)
+	{
+		if (splitChatVisibility.isPeeking())
+		{
+			return;
+		}
+
+		unreadMessages.handle(chatMessage);
 	}
 
 	@Provides
