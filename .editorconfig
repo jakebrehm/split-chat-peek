@@ -1,0 +1,15 @@
+root = true
+
+[*.java]
+indent_style = tab
+indent_size = 4
+tab_width = 4
+ij_java_class_brace_style = next_line
+ij_java_method_brace_style = next_line
+ij_java_block_brace_style = next_line
+ij_java_else_on_new_line = true
+ij_java_catch_on_new_line = true
+ij_java_finally_on_new_line = true
+
+[src/test/resources/logback-test.xml]
+indent_style = tab
