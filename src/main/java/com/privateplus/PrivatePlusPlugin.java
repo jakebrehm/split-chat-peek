@@ -8,6 +8,8 @@ import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.CommandExecuted;
 import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.VarbitChanged;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -116,7 +118,7 @@ public class PrivatePlusPlugin extends Plugin
 	@Subscribe
 	public void onChatMessage(ChatMessage chatMessage)
 	{
-		if (splitChatVisibility.isPeeking())
+		if (!isSplitChatEnabled() || splitChatVisibility.isPeeking())
 		{
 			return;
 		}
@@ -130,6 +132,26 @@ public class PrivatePlusPlugin extends Plugin
 		{
 			privateTabAlert.start();
 		}
+	}
+
+	@Subscribe
+	public void onVarbitChanged(VarbitChanged varbitChanged)
+	{
+		if (varbitChanged.getVarpId() != VarPlayerID.OPTION_PM || isSplitChatEnabled())
+		{
+			return;
+		}
+
+		if (unreadMessages.getCount() > 0)
+		{
+			unreadMessages.clear();
+			privateTabAlert.stop();
+		}
+	}
+
+	private boolean isSplitChatEnabled()
+	{
+		return client.getVarpValue(VarPlayerID.OPTION_PM) == 1;
 	}
 
 	private void relightAfterHop()
