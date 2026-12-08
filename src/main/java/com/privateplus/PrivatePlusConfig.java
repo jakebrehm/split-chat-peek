@@ -9,12 +9,26 @@ import net.runelite.client.config.Keybind;
 public interface PrivatePlusConfig extends Config
 {
 	String GROUP = "privateplus";
+	String HIDE_SPLIT_CHAT_KEY = "hideSplitChat";
+	String INDICATOR_STYLE_KEY = "indicatorStyle";
+	// TODO: Make constants for other keys
 
 	@ConfigItem(
-		keyName = "indicatorStyle",
+		keyName = HIDE_SPLIT_CHAT_KEY,
+		name = "Hide split chat",
+		description = "Hide split private chat until you peek. Can also be toggled from the Private tab's right-click menu",
+		position = 0
+	)
+	default boolean hideSplitChat()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = INDICATOR_STYLE_KEY,
 		name = "Unread indicator",
 		description = "How the Private tab shows unread private messages",
-		position = 0
+		position = 1
 	)
 	default IndicatorStyle indicatorStyle()
 	{
@@ -25,7 +39,7 @@ public interface PrivatePlusConfig extends Config
 		keyName = "reflash",
 		name = "Re-flash on new message",
 		description = "Restart the flash for every new message, even if the Private tab is already lit",
-		position = 1
+		position = 2
 	)
 	default boolean reflash()
 	{
@@ -36,7 +50,7 @@ public interface PrivatePlusConfig extends Config
 		keyName = "peekHotkey",
 		name = "Peek hotkey",
 		description = "Hold to show split private chat. Avoid letters if not using the Key Remapping plugin",
-		position = 2
+		position = 3
 	)
 	default Keybind peekHotkey()
 	{
@@ -47,7 +61,7 @@ public interface PrivatePlusConfig extends Config
 		keyName = "disablePeekHotkeyWhileTyping",
 		name = "Disable peek hotkey while typing",
 		description = "Ignore the peek hotkey while typing in the chatbox or an input prompt",
-		position = 3
+		position = 4
 	)
 	default boolean disablePeekHotkeyWhileTyping()
 	{

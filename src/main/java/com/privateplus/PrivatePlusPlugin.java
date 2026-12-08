@@ -8,6 +8,7 @@ import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.CommandExecuted;
 import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.MenuEntryAdded;
 import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.callback.ClientThread;
@@ -54,6 +55,9 @@ public class PrivatePlusPlugin extends Plugin
 	@Inject
 	private TypingDetector typingDetector;
 
+	@Inject
+	private PrivateTabMenu privateTabMenu;
+
 	private boolean hopping;
 
 	@Override
@@ -80,6 +84,12 @@ public class PrivatePlusPlugin extends Plugin
 	@Subscribe
 	public void onBeforeRender(BeforeRender beforeRender)
 	{
+		if (!config.hideSplitChat())
+		{
+			splitChatVisibility.restore();
+			return;
+		}
+
 		splitChatVisibility.update(isHotkeyPeeking());
 		if (splitChatVisibility.isPeeking() && unreadMessages.getCount() > 0)
 		{
@@ -119,7 +129,7 @@ public class PrivatePlusPlugin extends Plugin
 	@Subscribe
 	public void onChatMessage(ChatMessage chatMessage)
 	{
-		if (!isSplitChatEnabled() || splitChatVisibility.isPeeking())
+		if (!isHidingActive() || splitChatVisibility.isPeeking())
 		{
 			return;
 		}
@@ -151,14 +161,32 @@ public class PrivatePlusPlugin extends Plugin
 	}
 
 	@Subscribe
+	public void onMenuEntryAdded(MenuEntryAdded menuEntryAdded)
+	{
+		privateTabMenu.handle(menuEntryAdded);
+	}
+
+	@Subscribe
 	public void onConfigChanged(ConfigChanged configChanged)
 	{
-		// TODO: Shorten the next line
-		if (!configChanged.getGroup().equals(PrivatePlusConfig.GROUP) || !configChanged.getKey().equals("indicatorStyle"))
+		if (!configChanged.getGroup().equals(PrivatePlusConfig.GROUP))
 		{
 			return;
 		}
 
+		switch (configChanged.getKey())
+		{
+			case PrivatePlusConfig.INDICATOR_STYLE_KEY:
+				onIndicatorStyleChanged();
+				break;
+			case PrivatePlusConfig.HIDE_SPLIT_CHAT_KEY:
+				onHideSplitChatChanged();
+				break;
+		}
+	}
+
+	private void onIndicatorStyleChanged()
+	{
 		IndicatorStyle style = config.indicatorStyle();
 		clientThread.invoke(() ->
 		{
@@ -179,9 +207,31 @@ public class PrivatePlusPlugin extends Plugin
 		});
 	}
 
+	private void onHideSplitChatChanged()
+	{
+		if (config.hideSplitChat())
+		{
+			return;
+		}
+
+		clientThread.invoke(() ->
+		{
+			if (unreadMessages.getCount() > 0)
+			{
+				unreadMessages.clear();
+				privateTabAlert.stop();
+			}
+		});
+	}
+
 	private boolean isSplitChatEnabled()
 	{
 		return client.getVarpValue(VarPlayerID.OPTION_PM) == 1;
+	}
+
+	private boolean isHidingActive()
+	{
+		return config.hideSplitChat() && isSplitChatEnabled();
 	}
 
 	private void relightAfterHop()
