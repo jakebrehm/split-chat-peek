@@ -5,6 +5,7 @@ trim_trailing_whitespace = true
 insert_final_newline = true
 
 [*.java]
+max_line_length = 120
 indent_style = tab
 indent_size = 4
 tab_width = 4
@@ -18,6 +19,8 @@ ij_java_imports_layout = *,$*
 ij_java_class_count_to_use_import_on_demand = 999
 ij_java_names_count_to_use_import_on_demand = 999
 ij_java_keep_indents_on_empty_lines = false
+ij_java_wrap_comments = false
+ij_visual_guides = 80
 
 [src/test/resources/logback-test.xml]
 indent_style = tab
