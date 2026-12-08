@@ -18,7 +18,7 @@ class SplitChatVisibility
 
 	private boolean hiddenByPlugin;
 
-	void update()
+	void update(boolean hotkeyPeek)
 	{
 		Widget splitChat = getSplitChat();
 		if (splitChat == null)
@@ -28,7 +28,7 @@ class SplitChatVisibility
 			return;
 		}
 
-		if (isHoveringPrivateTab())
+		if (hotkeyPeek || isHoveringPrivateTab())
 		{
 			restore();
 			peeking = hasVisibleMessages(splitChat);

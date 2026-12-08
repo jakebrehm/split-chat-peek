@@ -4,7 +4,6 @@ import com.google.inject.Provides;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
-import net.runelite.api.GameState;
 import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.CommandExecuted;
@@ -12,6 +11,7 @@ import net.runelite.api.events.GameStateChanged;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 
@@ -42,11 +42,27 @@ public class PrivatePlusPlugin extends Plugin
 	@Inject
 	private CommandHandler commandHandler;
 
+	@Inject
+	private KeyManager keyManager;
+
+	@Inject
+	private PeekHotkey peekHotkey;
+
+	@Inject
+	private TypingDetector typingDetector;
+
 	private boolean hopping;
+
+	@Override
+	protected void startUp() throws Exception
+	{
+		keyManager.registerKeyListener(peekHotkey);
+	}
 
 	@Override
 	protected void shutDown() throws Exception
 	{
+		keyManager.unregisterKeyListener(peekHotkey);
 		clientThread.invoke(() ->
 		{
 			if (unreadMessages.getCount() > 0)
@@ -61,7 +77,7 @@ public class PrivatePlusPlugin extends Plugin
 	@Subscribe
 	public void onBeforeRender(BeforeRender beforeRender)
 	{
-		splitChatVisibility.update();
+		splitChatVisibility.update(isHotkeyPeeking());
 		if (splitChatVisibility.isPeeking() && unreadMessages.getCount() > 0)
 		{
 			unreadMessages.clear();
@@ -116,12 +132,6 @@ public class PrivatePlusPlugin extends Plugin
 		}
 	}
 
-	@Provides
-	PrivatePlusConfig provideConfig(ConfigManager configManager)
-	{
-		return configManager.getConfig(PrivatePlusConfig.class);
-	}
-
 	private void relightAfterHop()
 	{
 		clientThread.invokeLater(() ->
@@ -133,5 +143,21 @@ public class PrivatePlusPlugin extends Plugin
 
 			return privateTabAlert.start();
 		});
+	}
+
+	private boolean isHotkeyPeeking()
+	{
+		if (!peekHotkey.isHeld())
+		{
+			return false;
+		}
+
+		return !config.disablePeekHotkeyWhileTyping() || !typingDetector.isTyping();
+	}
+
+	@Provides
+	PrivatePlusConfig provideConfig(ConfigManager configManager)
+	{
+		return configManager.getConfig(PrivatePlusConfig.class);
 	}
 }

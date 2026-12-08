@@ -11,7 +11,7 @@ import net.runelite.api.widgets.Widget;
 class PrivateTabAlert
 {
 	// Game script that animates a chat tab's alert while CHAT_ALERT_PRIVATE counts down
-	private static final int CHAT_ALERT_SCRIPT = 182;  // Found using script inspector
+	private static final int CHAT_ALERT_SCRIPT = 182; // Found using script inspector
 	private static final int PRIVATE_TAB_INDEX = 3;
 	private static final int ALERT_START = 249; // Found using var inspector
 	private static final int ALERT_STOP = 0;
