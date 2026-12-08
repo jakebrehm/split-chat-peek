@@ -5,9 +5,11 @@ import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.Keybind;
 
-@ConfigGroup("privateplus")
+@ConfigGroup(PrivatePlusConfig.GROUP)
 public interface PrivatePlusConfig extends Config
 {
+	String GROUP = "privateplus";
+
 	@ConfigItem(
 		keyName = "indicatorStyle",
 		name = "Unread indicator",

@@ -13,6 +13,7 @@ import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
@@ -147,6 +148,35 @@ public class PrivatePlusPlugin extends Plugin
 			unreadMessages.clear();
 			privateTabAlert.stop();
 		}
+	}
+
+	@Subscribe
+	public void onConfigChanged(ConfigChanged configChanged)
+	{
+		// TODO: Shorten the next line
+		if (!configChanged.getGroup().equals(PrivatePlusConfig.GROUP) || !configChanged.getKey().equals("indicatorStyle"))
+		{
+			return;
+		}
+
+		IndicatorStyle style = config.indicatorStyle();
+		clientThread.invoke(() ->
+		{
+			if (unreadMessages.getCount() == 0)
+			{
+				return;
+			}
+
+			// Retain unread messages when switching styles
+			if (style == IndicatorStyle.FLASH)
+			{
+				privateTabAlert.start();
+			}
+			else
+			{
+				privateTabAlert.stop();
+			}
+		});
 	}
 
 	private boolean isSplitChatEnabled()
