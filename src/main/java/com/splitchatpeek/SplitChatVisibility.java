@@ -1,4 +1,4 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;

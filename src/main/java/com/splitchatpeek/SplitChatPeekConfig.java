@@ -1,14 +1,14 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.Keybind;
 
-@ConfigGroup(PrivatePlusConfig.GROUP)
-public interface PrivatePlusConfig extends Config
+@ConfigGroup(SplitChatPeekConfig.GROUP)
+public interface SplitChatPeekConfig extends Config
 {
-	String GROUP = "privateplus";
+	String GROUP = "splitchatpeek";
 	String HIDE_SPLIT_CHAT_KEY = "hideSplitChat";
 	String INDICATOR_STYLE_KEY = "indicatorStyle";
 	String REFLASH_KEY = "reflash";

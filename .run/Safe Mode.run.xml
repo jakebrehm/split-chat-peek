@@ -2,8 +2,8 @@
   <configuration default="false" name="Safe Mode" type="Application" factoryName="Application">
     <option name="ALTERNATIVE_JRE_PATH" value="temurin-11" />
     <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
-    <option name="MAIN_CLASS_NAME" value="com.privateplus.PluginLauncher" />
-    <module name="privateplus.test" />
+    <option name="MAIN_CLASS_NAME" value="com.splitchatpeek.PluginLauncher" />
+    <module name="splitchatpeek.test" />
     <option name="PROGRAM_PARAMETERS" value="--debug --developer-mode --safe-mode" />
     <option name="VM_PARAMETERS" value="-ea" />
     <method v="2">

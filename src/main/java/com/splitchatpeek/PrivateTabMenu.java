@@ -1,4 +1,4 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -19,7 +19,7 @@ class PrivateTabMenu
 	private Client client;
 
 	@Inject
-	private PrivatePlusConfig config;
+	private SplitChatPeekConfig config;
 
 	@Inject
 	private ConfigManager configManager;
@@ -54,6 +54,6 @@ class PrivateTabMenu
 
 	private void setHiding(boolean hiding)
 	{
-		configManager.setConfiguration(PrivatePlusConfig.GROUP, PrivatePlusConfig.HIDE_SPLIT_CHAT_KEY, hiding);
+		configManager.setConfiguration(SplitChatPeekConfig.GROUP, SplitChatPeekConfig.HIDE_SPLIT_CHAT_KEY, hiding);
 	}
 }

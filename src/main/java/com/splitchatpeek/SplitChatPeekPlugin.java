@@ -1,4 +1,4 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 import com.google.inject.Provides;
 import javax.inject.Inject;
@@ -21,15 +21,15 @@ import net.runelite.client.plugins.PluginDescriptor;
 
 @Slf4j
 @PluginDescriptor(
-	name = "Private Plus"
+	name = "Split Chat Peek"
 )
-public class PrivatePlusPlugin extends Plugin
+public class SplitChatPeekPlugin extends Plugin
 {
 	@Inject
 	private Client client;
 
 	@Inject
-	private PrivatePlusConfig config;
+	private SplitChatPeekConfig config;
 
 	@Inject
 	private ClientThread clientThread;
@@ -169,17 +169,17 @@ public class PrivatePlusPlugin extends Plugin
 	@Subscribe
 	public void onConfigChanged(ConfigChanged configChanged)
 	{
-		if (!configChanged.getGroup().equals(PrivatePlusConfig.GROUP))
+		if (!configChanged.getGroup().equals(SplitChatPeekConfig.GROUP))
 		{
 			return;
 		}
 
 		switch (configChanged.getKey())
 		{
-			case PrivatePlusConfig.INDICATOR_STYLE_KEY:
+			case SplitChatPeekConfig.INDICATOR_STYLE_KEY:
 				onIndicatorStyleChanged();
 				break;
-			case PrivatePlusConfig.HIDE_SPLIT_CHAT_KEY:
+			case SplitChatPeekConfig.HIDE_SPLIT_CHAT_KEY:
 				onHideSplitChatChanged();
 				break;
 		}
@@ -258,8 +258,8 @@ public class PrivatePlusPlugin extends Plugin
 	}
 
 	@Provides
-	PrivatePlusConfig provideConfig(ConfigManager configManager)
+	SplitChatPeekConfig provideConfig(ConfigManager configManager)
 	{
-		return configManager.getConfig(PrivatePlusConfig.class);
+		return configManager.getConfig(SplitChatPeekConfig.class);
 	}
 }

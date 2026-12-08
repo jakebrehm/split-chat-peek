@@ -1,4 +1,4 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -7,8 +7,8 @@ import java.util.Set;
 
 enum Command
 {
-	FAKE_MESSAGE(true, "ppin", "ppfake", "ppmock"),
-	ALERT(true, "ppalert");
+	FAKE_MESSAGE(true, "scpin", "scpfake", "scpmock"),
+	ALERT(true, "scpalert");
 
 	private static final Map<String, Command> BY_ALIAS = new HashMap<>();
 

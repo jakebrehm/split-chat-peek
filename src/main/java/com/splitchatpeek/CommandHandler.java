@@ -1,4 +1,4 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 import java.util.Arrays;
 import java.util.Locale;

@@ -1,4 +1,4 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 public enum IndicatorStyle
 {

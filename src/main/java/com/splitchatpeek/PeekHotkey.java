@@ -1,4 +1,4 @@
-package com.privateplus;
+package com.splitchatpeek;
 
 import java.awt.event.KeyEvent;
 import javax.inject.Inject;
@@ -11,7 +11,7 @@ import net.runelite.client.input.KeyListener;
 class PeekHotkey implements KeyListener
 {
 	@Inject
-	private PrivatePlusConfig config;
+	private SplitChatPeekConfig config;
 
 	@Getter
 	private volatile boolean held;
