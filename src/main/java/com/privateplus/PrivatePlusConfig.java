@@ -11,7 +11,9 @@ public interface PrivatePlusConfig extends Config
 	String GROUP = "privateplus";
 	String HIDE_SPLIT_CHAT_KEY = "hideSplitChat";
 	String INDICATOR_STYLE_KEY = "indicatorStyle";
-	// TODO: Make constants for other keys
+	String REFLASH_KEY = "reflash";
+	String PEEK_HOTKEY_KEY = "peekHotkey";
+	String DISABLE_WHILE_TYPING_KEY = "disablePeekHotkeyWhileTyping";
 
 	@ConfigItem(
 		keyName = HIDE_SPLIT_CHAT_KEY,
@@ -36,7 +38,7 @@ public interface PrivatePlusConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "reflash",
+		keyName = REFLASH_KEY,
 		name = "Re-flash on new message",
 		description = "Restart the flash for every new message, even if the Private tab is already lit",
 		position = 2
@@ -47,7 +49,7 @@ public interface PrivatePlusConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "peekHotkey",
+		keyName = PEEK_HOTKEY_KEY,
 		name = "Peek hotkey",
 		description = "Hold to show split private chat. Avoid letters if not using the Key Remapping plugin",
 		position = 3
@@ -58,7 +60,7 @@ public interface PrivatePlusConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "disablePeekHotkeyWhileTyping",
+		keyName = DISABLE_WHILE_TYPING_KEY,
 		name = "Disable peek hotkey while typing",
 		description = "Ignore the peek hotkey while typing in the chatbox or an input prompt",
 		position = 4
