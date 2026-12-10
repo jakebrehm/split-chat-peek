@@ -21,6 +21,7 @@ ij_java_names_count_to_use_import_on_demand = 999
 ij_java_keep_indents_on_empty_lines = false
 ij_java_wrap_comments = false
 ij_visual_guides = 80
+ij_java_doc_enable_formatting = false
 
 [src/test/resources/logback-test.xml]
 indent_style = tab
