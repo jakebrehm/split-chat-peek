@@ -28,7 +28,7 @@ enum Command
 	 * <p>
 	 * Usage: {@code ::scpin <name> <message>}
 	 */
-	FAKE_MESSAGE(true, "scpin", "scpfake", "scpmock"),
+	FAKE_INCOMING_MESSAGE(true, "scpin"),
 
 	/**
 	 * Starts or stops the Private tab's native alert for testing purposes.

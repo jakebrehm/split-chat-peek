@@ -59,8 +59,8 @@ class CommandHandler
 		String[] arguments = commandExecuted.getArguments();
 		switch (command)
 		{
-			case FAKE_MESSAGE:
-				sendFakeMessage(executedCommand, arguments);
+			case FAKE_INCOMING_MESSAGE:
+				receiveFakeMessage(executedCommand, arguments);
 				break;
 			case ALERT:
 				setPrivateAlert(executedCommand, arguments);
@@ -71,9 +71,9 @@ class CommandHandler
 	}
 
 	/**
-	 * Implements the {@link Command#FAKE_MESSAGE} command. Parses the arguments
-	 * to determine the sender's username and message. If the name or message is
-	 * missing, usage instructions are sent.
+	 * Implements the {@link Command#FAKE_INCOMING_MESSAGE} command. Parses the
+	 * arguments to determine the sender's username and message. If the name or
+	 * message is missing, usage instructions are sent.
 	 * <p>
 	 * The message that is received as a result of using this command is fake.
 	 * Nothing is ever sent to the game server.
@@ -85,7 +85,7 @@ class CommandHandler
 	 *              matches it
 	 * @param arguments the words typed after the alias
 	 */
-	private void sendFakeMessage(String alias, String[] arguments)
+	private void receiveFakeMessage(String alias, String[] arguments)
 	{
 		if (arguments.length < 2)
 		{
