@@ -15,7 +15,7 @@ import net.runelite.client.util.Text;
 /**
  * Handles the plugin's chat commands, which are defined in {@link Command}.
  * <p>
- * {@link SplitChatPeekPlugin} forwards every {@code CommandExecuted} event to
+ * {@link SplitChatPeekPlugin} forwards every {@link CommandExecuted} event to
  * {@link #handle}, which looks up the command, enforces developer-only
  * commands, and dispatches to the corresponding implementation below.
  * <p>
