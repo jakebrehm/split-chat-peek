@@ -12,6 +12,15 @@ import net.runelite.api.Client;
 import net.runelite.api.events.CommandExecuted;
 import net.runelite.client.util.Text;
 
+/**
+ * Handles the plugin's chat commands, which are defined in {@link Command}.
+ * <p>
+ * {@link SplitChatPeekPlugin} forwards every {@code CommandExecuted} event to
+ * {@link #handle}, which looks up the command, enforces developer-only
+ * commands, and dispatches to the corresponding implementation below.
+ * <p>
+ * Event handlers run on the client thread, so {@link Client} usage is safe.
+ */
 @Slf4j
 class CommandHandler
 {
@@ -25,6 +34,14 @@ class CommandHandler
 	@Inject
 	private PrivateTabAlert privateTabAlert;
 
+	/**
+	 * Executes a command by routing to the corresponding implementation. If
+	 * the name from the event does not match an alias, or if a developer-only
+	 * command is triggered outside of developer mode, nothing happens.
+	 *
+	 * @param commandExecuted the RuneLite event fired when the player sends a
+	 *                        chat message starting with "::"
+	 */
 	void handle(CommandExecuted commandExecuted)
 	{
 		String executedCommand = commandExecuted.getCommand();
@@ -53,6 +70,21 @@ class CommandHandler
 		}
 	}
 
+	/**
+	 * Implements the {@link Command#FAKE_MESSAGE} command. Parses the arguments
+	 * to determine the sender's username and message. If the name or message is
+	 * missing, usage instructions are sent.
+	 * <p>
+	 * The message that is received as a result of using this command is fake.
+	 * Nothing is ever sent to the game server.
+	 * <p>
+	 * Currently, the sender must be one word since arguments are split on
+	 * spaces.
+	 *
+	 * @param alias the alias that triggered the command, so the usage message
+	 *              matches it
+	 * @param arguments the words typed after the alias
+	 */
 	private void sendFakeMessage(String alias, String[] arguments)
 	{
 		if (arguments.length < 2)
@@ -61,12 +93,20 @@ class CommandHandler
 			return;
 		}
 
-		// NOTE: This currently only supports usernames without spaces
 		String sender = arguments[0];
 		String message = String.join(" ", Arrays.copyOfRange(arguments, 1, arguments.length));
 		client.addChatMessage(ChatMessageType.PRIVATECHAT, sender, message, null);
 	}
 
+	/**
+	 * Implements the {@link Command#ALERT} command. Parses the subcommand from
+	 * the command's arguments and starts or stops the Private tab's alert, or
+	 * sends usage instructions if the subcommand is invalid.
+	 *
+	 * @param alias the alias that triggered the command, so the usage message
+	 *              matches it
+	 * @param arguments the words typed after the alias
+	 */
 	private void setPrivateAlert(String alias, String[] arguments)
 	{
 		Map<String, Runnable> subcommands = Map.of(
@@ -87,6 +127,15 @@ class CommandHandler
 		action.run();
 	}
 
+	/**
+	 * Shows a command's usage message in chat. The text is escaped so that
+	 * angle brackets in the syntax display literally instead of being parsed
+	 * as chat formatting tags.
+	 *
+	 * @param alias the alias that triggered the command, so the usage message
+	 *              matches it
+	 * @param syntax the expected arguments and their valid values
+	 */
 	private void sendUsage(String alias, String syntax)
 	{
 		String usage = "Usage: ::" + alias + " " + syntax;
