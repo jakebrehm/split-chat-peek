@@ -21,6 +21,17 @@ import net.runelite.client.config.ConfigManager;
 class TypingDetector
 {
 	/**
+	 * The name of the RuneLite config group.
+	 */
+	private static final String RUNELITE_CONFIG_GROUP = "runelite";
+
+	/**
+	 * The RuneLite config key storing whether Key Remapping is enabled, which
+	 * is the plugin's class name in lowercase.
+	 */
+	private static final String KEY_REMAPPING_ENABLED_KEY = "keyremappingplugin";
+
+	/**
 	 * Text the Key Remapping plugin shows in the chatbox while chat is locked.
 	 * When it's missing, the player has presumably pressed Enter and is typing.
 	 */
@@ -56,7 +67,7 @@ class TypingDetector
 		if (isKeyRemappingEnabled())
 		{
 			Widget input = client.getWidget(InterfaceID.Chatbox.INPUT);
-			return input != null && input.getText() != null && !input.getText().contains(PRESS_ENTER_TO_CHAT);
+			return input != null && input.getText() != null && !input.getText().endsWith(PRESS_ENTER_TO_CHAT);
 		}
 
 		// Without Key Remapping the chatbox will always accept text
@@ -69,6 +80,6 @@ class TypingDetector
 	 */
 	private boolean isKeyRemappingEnabled()
 	{
-		return Boolean.parseBoolean(configManager.getConfiguration("runelite", "keyremappingplugin"));
+		return Boolean.parseBoolean(configManager.getConfiguration(RUNELITE_CONFIG_GROUP, KEY_REMAPPING_ENABLED_KEY));
 	}
 }
