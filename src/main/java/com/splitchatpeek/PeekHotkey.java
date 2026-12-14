@@ -74,13 +74,28 @@ class PeekHotkey implements KeyListener
 	public void keyReleased(KeyEvent e)
 	{
 		Keybind keybind = config.peekHotkey();
-		Integer releasedModifier = Keybind.getModifierForKeyCode(e.getKeyCode());
-		boolean releasedKeybindModifier = releasedModifier != null && (keybind.getModifiers() & releasedModifier) != 0;
-
-		if (keybind.matches(e) || releasedKeybindModifier)
+		if (keybind.matches(e) || isKeybindModifier(keybind, e))
 		{
 			held = false;
 		}
+	}
+
+	/**
+	 * Returns whether the event's key is one of the keybind's modifier keys.
+	 *
+	 * @param keybind the keybind whose modifiers to check against
+	 * @param e the key event to check
+	 */
+	private boolean isKeybindModifier(Keybind keybind, KeyEvent e)
+	{
+		// The key's modifier bit flag, or null if it isn't a modifier
+		Integer modifier = Keybind.getModifierForKeyCode(e.getKeyCode());
+		if (modifier == null)
+		{
+			return false;
+		}
+
+		return (keybind.getModifiers() & modifier) != 0;
 	}
 
 	/**
