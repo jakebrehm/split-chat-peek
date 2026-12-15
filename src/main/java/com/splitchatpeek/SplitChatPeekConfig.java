@@ -5,10 +5,19 @@ import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.Keybind;
 
+/**
+ * The plugin's settings. Never change {@link #GROUP} or a key after release
+ * without a migration, or players' saved settings will reset.
+ */
 @ConfigGroup(SplitChatPeekConfig.GROUP)
 public interface SplitChatPeekConfig extends Config
 {
+	/**
+	 * The config group every setting is saved under.
+	 */
 	String GROUP = "splitchatpeek";
+
+	// Setting keys, for code that reads or writes a setting by key
 	String HIDE_SPLIT_CHAT_KEY = "hideSplitChat";
 	String INDICATOR_STYLE_KEY = "indicatorStyle";
 	String REFLASH_KEY = "reflash";
@@ -18,7 +27,8 @@ public interface SplitChatPeekConfig extends Config
 	@ConfigItem(
 		keyName = HIDE_SPLIT_CHAT_KEY,
 		name = "Hide split chat",
-		description = "Hide split private chat until you peek. Can also be toggled from the Private tab's right-click menu",
+		description = "Hide split private chat until you peek. "
+			+ "Also toggled from the Private tab's right-click menu",
 		position = 0
 	)
 	default boolean hideSplitChat()
