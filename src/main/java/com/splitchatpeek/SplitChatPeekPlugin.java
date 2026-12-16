@@ -20,8 +20,7 @@ import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 
 /**
- * Coordinates the plugin. Receives RuneLite's events and decides when each
- * helper acts.
+ * Receives RuneLite's events and decides when each helper acts.
  */
 @Slf4j
 @PluginDescriptor(
@@ -63,14 +62,10 @@ public class SplitChatPeekPlugin extends Plugin
 	private PrivateTabMenu privateTabMenu;
 
 	/**
-	 * Whether world hopping is in progress. {@code LOGGED_IN} also fires after
-	 * every region load (e.g., teleports), so this enables telling them apart.
+	 * Tells a hop apart from a region load, since both set {@code LOGGED_IN}.
 	 */
 	private boolean hopping;
 
-	/**
-	 * Registers the peek hotkey listener.
-	 */
 	@Override
 	protected void startUp() throws Exception
 	{
@@ -78,13 +73,8 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
-	 * Unregisters the peek hotkey listener and resets all state.
-	 * <p>
-	 * The helpers are singletons that survive the plugin being disabled, so
-	 * their state must be reset here.
-	 * <p>
-	 * Only stops the alert if there were unread messages, so an alert triggered
-	 * by the game will be left alone.
+	 * Resets all state, since the singleton helpers outlive the plugin. Only
+	 * stops the alert if messages are unread, leaving the game's alerts alone.
 	 */
 	@Override
 	protected void shutDown() throws Exception
@@ -102,11 +92,7 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
-	 * Hides split chat or shows it while peeking, and clears unread messages
-	 * once the player has seen them. When hiding is off, nothing happens. Runs
-	 * every frame.
-	 *
-	 * @param beforeRender the RuneLite event fired before each frame is drawn
+	 * Runs every frame to hide or peek split chat and clear seen messages.
 	 */
 	@Subscribe
 	public void onBeforeRender(BeforeRender beforeRender)
@@ -126,11 +112,7 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
-	 * Clears unread messages on logout, and re-triggers a Private tab flash
-	 * after a world hop.
-	 *
-	 * @param gameStateChanged the RuneLite event fired when the game state
-	 *                         changes, e.g., logging in or hopping
+	 * Clears unread messages on logout and re-flashes the Private tab post-hop.
 	 */
 	@Subscribe
 	public void onGameStateChanged(GameStateChanged gameStateChanged)
@@ -154,12 +136,6 @@ public class SplitChatPeekPlugin extends Plugin
 		}
 	}
 
-	/**
-	 * Forwards chat commands to {@link CommandHandler}.
-	 *
-	 * @param commandExecuted the RuneLite event fired when the player sends a
-	 *                        chat message starting with "::"
-	 */
 	@Subscribe
 	public void onCommandExecuted(CommandExecuted commandExecuted)
 	{
@@ -167,10 +143,7 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
-	 * Counts incoming private messages as unread and flashes the Private tab
-	 * when appropriate.
-	 *
-	 * @param chatMessage the RuneLite event fired for each new chat message
+	 * Counts unread private messages and flashes the Private tab.
 	 */
 	@Subscribe
 	public void onChatMessage(ChatMessage chatMessage)
@@ -192,11 +165,7 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
-	 * Clears unread messages when split chat is turned off in the game's
-	 * settings.
-	 *
-	 * @param varbitChanged the RuneLite event fired when a varbit or varp
-	 *                      changes
+	 * Clears unread messages when split chat is disabled in-game.
 	 */
 	@Subscribe
 	public void onVarbitChanged(VarbitChanged varbitChanged)
@@ -213,23 +182,12 @@ public class SplitChatPeekPlugin extends Plugin
 		}
 	}
 
-	/**
-	 * Forwards new menu entries to {@link PrivateTabMenu}.
-	 *
-	 * @param menuEntryAdded the RuneLite event fired for each entry the game
-	 *                       adds to a menu
-	 */
 	@Subscribe
 	public void onMenuEntryAdded(MenuEntryAdded menuEntryAdded)
 	{
 		privateTabMenu.handle(menuEntryAdded);
 	}
 
-	/**
-	 * Reacts to changes in the plugin's settings.
-	 *
-	 * @param configChanged the RuneLite event fired when any setting changes
-	 */
 	@Subscribe
 	public void onConfigChanged(ConfigChanged configChanged)
 	{
@@ -250,8 +208,7 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
-	 * Re-flashes or clears the Private tab to match the new indicator style.
-	 * Retains unread messages.
+	 * Re-flashes or clears the Private tab for the new style.
 	 */
 	private void onIndicatorStyleChanged()
 	{
@@ -274,9 +231,6 @@ public class SplitChatPeekPlugin extends Plugin
 		});
 	}
 
-	/**
-	 * Clears unread messages when hiding is turned off.
-	 */
 	private void onHideSplitChatChanged()
 	{
 		if (config.hideSplitChat())
@@ -294,17 +248,13 @@ public class SplitChatPeekPlugin extends Plugin
 		});
 	}
 
-	/**
-	 * Returns whether split chat is turned on in the game's settings.
-	 */
 	private boolean isSplitChatEnabled()
 	{
 		return client.getVarpValue(VarPlayerID.OPTION_PM) == 1;
 	}
 
 	/**
-	 * Returns whether the plugin should act, i.e., hiding is on in the plugin's
-	 * settings and split chat is on in the game's settings.
+	 * Whether hiding is on in both the plugin's settings and in-game.
 	 */
 	private boolean isHidingActive()
 	{
@@ -312,10 +262,7 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
-	 * Re-flashes the Private tab after a hop if messages are still unread.
-	 * <p>
-	 * The tab may not be loaded yet directly after hopping, so this retries
-	 * every client tick until the alert is applied.
+	 * Tries flashing each client tick until the Private tab loads post-hop.
 	 */
 	private void relightAfterHop()
 	{
@@ -330,10 +277,6 @@ public class SplitChatPeekPlugin extends Plugin
 		});
 	}
 
-	/**
-	 * Returns whether the peek hotkey counts as peeking this frame, i.e., the
-	 * hotkey is held and the player isn't typing (if appropriate).
-	 */
 	private boolean isHotkeyPeeking()
 	{
 		if (!peekHotkey.isHeld())
@@ -344,9 +287,6 @@ public class SplitChatPeekPlugin extends Plugin
 		return !config.disablePeekHotkeyWhileTyping() || !typingDetector.isTyping();
 	}
 
-	/**
-	 * Tells RuneLite how to create {@link SplitChatPeekConfig}.
-	 */
 	@Provides
 	SplitChatPeekConfig provideConfig(ConfigManager configManager)
 	{

@@ -9,31 +9,21 @@ import net.runelite.api.widgets.Widget;
 import net.runelite.client.config.ConfigManager;
 
 /**
- * Determines whether the player is currently typing, allowing the peek hotkey
- * to be ignored if pressing it would also type text.
- * <p>
- * The game has no single "is typing" flag, and the Key Remapping plugin keeps
- * its own flag private, so this provides an educated guess.
- * <p>
- * Must be called on the client thread, since it reads widgets and varcs.
+ * Guesses whether the player is typing, so the peek hotkey can be ignored.
+ * Neither the game nor Key Remapping exposes an "is typing" flag.
  */
 @Singleton
 class TypingDetector
 {
-	/**
-	 * The name of the RuneLite config group.
-	 */
 	private static final String RUNELITE_CONFIG_GROUP = "runelite";
 
 	/**
-	 * The RuneLite config key storing whether Key Remapping is enabled, which
-	 * is the plugin's class name in lowercase.
+	 * Key Remapping's on/off state, stored under its class name in lowercase.
 	 */
 	private static final String KEY_REMAPPING_ENABLED_KEY = "keyremappingplugin";
 
 	/**
-	 * Text the Key Remapping plugin shows in the chatbox while chat is locked.
-	 * When it's missing, the player has presumably pressed Enter and is typing.
+	 * Shown in the chatbox input by Key Remapping while chat is locked.
 	 */
 	private static final String PRESS_ENTER_TO_CHAT = "Press Enter to Chat...";
 
@@ -44,17 +34,7 @@ class TypingDetector
 	private ConfigManager configManager;
 
 	/**
-	 * Returns whether keys pressed right now would be typed in the chatbox.
-	 * <p>
-	 * If any of these is true, the player is considered typing:
-	 * <ul>
-	 *     <li>An input prompt is open in the chatbox.</li>
-	 *     <li>Key Remapping is on and the chatbox input doesn't show
-	 *     {@link #PRESS_ENTER_TO_CHAT}, meaning chat is unlocked.</li>
-	 *     <li>Key Remapping is off and a chat message has been started. Without
-	 *     Key Remapping the chatbox is always unlocked, so this is the best
-	 *     available signal.</li>
-	 * </ul>
+	 * Returns whether keys pressed right now would be typed as text.
 	 */
 	boolean isTyping()
 	{
@@ -66,6 +46,7 @@ class TypingDetector
 
 		if (isKeyRemappingEnabled())
 		{
+			// Locked chat ends with the prompt; typed text ends with a cursor
 			Widget input = client.getWidget(InterfaceID.Chatbox.INPUT);
 			return input != null && input.getText() != null && !input.getText().endsWith(PRESS_ENTER_TO_CHAT);
 		}
@@ -75,9 +56,6 @@ class TypingDetector
 		return typed != null && !typed.isEmpty();
 	}
 
-	/**
-	 * Returns whether RuneLite's Key Remapping plugin is enabled.
-	 */
 	private boolean isKeyRemappingEnabled()
 	{
 		return Boolean.parseBoolean(configManager.getConfiguration(RUNELITE_CONFIG_GROUP, KEY_REMAPPING_ENABLED_KEY));

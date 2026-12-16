@@ -13,13 +13,7 @@ import net.runelite.api.events.CommandExecuted;
 import net.runelite.client.util.Text;
 
 /**
- * Handles the plugin's chat commands, which are defined in {@link Command}.
- * <p>
- * {@link SplitChatPeekPlugin} forwards every {@link CommandExecuted} event to
- * {@link #handle}, which looks up the command, enforces developer-only
- * commands, and dispatches to the corresponding implementation below.
- * <p>
- * Event handlers run on the client thread, so {@link Client} usage is safe.
+ * Runs the commands defined in {@link Command}.
  */
 @Slf4j
 class CommandHandler
@@ -35,12 +29,7 @@ class CommandHandler
 	private PrivateTabAlert privateTabAlert;
 
 	/**
-	 * Executes a command by routing to the corresponding implementation. If
-	 * the name from the event does not match an alias, or if a developer-only
-	 * command is triggered outside of developer mode, nothing happens.
-	 *
-	 * @param commandExecuted the RuneLite event fired when the player sends a
-	 *                        chat message starting with "::"
+	 * Dispatches commands, ignoring developer-only ones outside developer mode.
 	 */
 	void handle(CommandExecuted commandExecuted)
 	{
@@ -71,19 +60,7 @@ class CommandHandler
 	}
 
 	/**
-	 * Implements the {@link Command#FAKE_INCOMING_MESSAGE} command. Parses the
-	 * arguments to determine the sender's username and message. If the name or
-	 * message is missing, usage instructions are sent.
-	 * <p>
-	 * The message that is received as a result of using this command is fake.
-	 * Nothing is ever sent to the game server.
-	 * <p>
-	 * Currently, the sender must be one word since arguments are split on
-	 * spaces.
-	 *
-	 * @param alias the alias that triggered the command, so the usage message
-	 *              matches it
-	 * @param arguments the words typed after the alias
+	 * Adds a fake incoming private message locally. Sender must be one word.
 	 */
 	private void receiveFakeMessage(String alias, String[] arguments)
 	{
@@ -98,15 +75,6 @@ class CommandHandler
 		client.addChatMessage(ChatMessageType.PRIVATECHAT, sender, message, null);
 	}
 
-	/**
-	 * Implements the {@link Command#ALERT} command. Parses the subcommand from
-	 * the command's arguments and starts or stops the Private tab's alert, or
-	 * sends usage instructions if the subcommand is invalid.
-	 *
-	 * @param alias the alias that triggered the command, so the usage message
-	 *              matches it
-	 * @param arguments the words typed after the alias
-	 */
 	private void setPrivateAlert(String alias, String[] arguments)
 	{
 		Map<String, Runnable> subcommands = Map.of(
@@ -128,13 +96,7 @@ class CommandHandler
 	}
 
 	/**
-	 * Shows a command's usage message in chat. The text is escaped so that
-	 * angle brackets in the syntax display literally instead of being parsed
-	 * as chat formatting tags.
-	 *
-	 * @param alias the alias that triggered the command, so the usage message
-	 *              matches it
-	 * @param syntax the expected arguments and their valid values
+	 * Shows usage in chat, escaped so angle brackets aren't parsed as tags.
 	 */
 	private void sendUsage(String alias, String syntax)
 	{

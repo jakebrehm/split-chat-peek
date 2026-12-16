@@ -1,19 +1,17 @@
 package com.splitchatpeek;
 
 /**
- * How the Private tab signals unread private messages, controlled by
- * {@link SplitChatPeekConfig#indicatorStyle()}.
+ * How the Private tab signals unread private messages.
  */
 public enum IndicatorStyle
 {
 	/**
-	 * The game's native Private tab flash, which settles into a solid highlight.
+	 * The game's native flash, which settles into a solid highlight.
 	 */
 	FLASH("Flash"),
 
 	/**
-	 * No indicator. Unread messages are still tracked and cleared normally, but
-	 * there is no visual indication that they exist.
+	 * No indicator. Unread messages are still tracked.
 	 */
 	NONE("None");
 
@@ -25,10 +23,7 @@ public enum IndicatorStyle
 	}
 
 	/**
-	 * Returns the display name, which RuneLite shows in the settings dropdown.
-	 * <p>
-	 * Without this override, the dropdown would show the constant's name
-	 * (e.g., "FLASH" instead of "Flash").
+	 * Shown in the settings dropdown instead of the constant's name.
 	 */
 	@Override
 	public String toString()

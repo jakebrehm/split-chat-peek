@@ -8,21 +8,11 @@ import net.runelite.api.gameval.VarClientID;
 import net.runelite.api.widgets.Widget;
 
 /**
- * Drives the game's native alert animation on the chatbox's Private tab.
- * <p>
- * The game tracks the alert with the varc {@link VarClientID#CHAT_ALERT_PRIVATE}.
- * When a private message arrives, it sets the varc to {@code 249} and attaches
- * client script {@code 182} as the timer listener of the Private tab's graphic.
- * The script decrements the varc by one every client tick (~20 ms) and redraws
- * the tab, so it flashes until the value reaches {@code 25}. The script then
- * detaches itself and the tab stays solid until the alert is cleared, which
- * sets the varc to {@code 0}.
- * <p>
- * Setting the varc alone does nothing visible because no script is running to
- * animate it, so this class sets the varc <em>and</em> re-attaches the script.
- * <p>
- * Note that these values were found using RuneLite's Var and Script Inspectors
- * and may change without warning when the game updates.
+ * Triggers the game's own Private tab alert. When a private message arrives,
+ * the game sets {@link VarClientID#CHAT_ALERT_PRIVATE} to 249 and attaches
+ * script 182 to the tab, which counts it down each client tick (flashing) until
+ * 25 (solid). Since the varc alone does nothing, both are set here. Found with
+ * RuneLite's inspectors, so a game update could break this.
  */
 @Singleton
 class PrivateTabAlert
@@ -36,10 +26,7 @@ class PrivateTabAlert
 	private Client client;
 
 	/**
-	 * Starts the alert, which flashes the Private tab and then leaves it solid.
-	 *
-	 * @return {@code true} if the alert was applied; {@code false} if the
-	 *         Private tab hasn't loaded yet
+	 * Flashes the Private tab, then leaves it solid. False if it isn't loaded.
 	 */
 	boolean start()
 	{
@@ -47,10 +34,7 @@ class PrivateTabAlert
 	}
 
 	/**
-	 * Clears the alert and returns the Private tab to its normal appearance.
-	 *
-	 * @return {@code true} if the alert was applied; {@code false} if the
-	 *         Private tab hasn't loaded yet
+	 * Returns the Private tab to normal. False if it isn't loaded.
 	 */
 	boolean stop()
 	{
@@ -58,7 +42,7 @@ class PrivateTabAlert
 	}
 
 	/**
-	 * Returns whether the Private tab is flashing or solid from an alert.
+	 * Whether the Private tab is flashing or solid from an alert.
 	 */
 	boolean isActive()
 	{
@@ -66,17 +50,7 @@ class PrivateTabAlert
 	}
 
 	/**
-	 * Sets the alert varc and re-attaches the game's alert script to the
-	 * Private tab.
-	 * <p>
-	 * The script detaches itself once the alert settles so it has to be
-	 * re-attached on every call, including when clearing. Otherwise, the tab
-	 * is never redrawn.
-	 *
-	 * @param value the alert varc value; {@link #ALERT_START} starts a flash
-	 *              and {@link #ALERT_STOP} clears it
-	 * @return {@code true} if the alert was applied; {@code false} if the
-	 *         Private tab hasn't loaded yet
+	 * Re-attaches the script every time, since it detaches itself once solid.
 	 */
 	private boolean run(int value)
 	{

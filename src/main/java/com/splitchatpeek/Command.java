@@ -6,44 +6,28 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The plugin's chat commands, each triggered by one or more aliases.
- * <p>
- * RuneLite treats any chat message starting with "::" as a command. The word
- * after "::" is the command name, and anything after that is arguments
- * (separated by spaces). Players can type aliases in any case.
- * <p>
- * To add a command:
- * <ul>
- *     <li>Add a constant here. Aliases must be lowercase and unique across all
- *     commands. A duplicated alias will throw when the plugin loads.</li>
- *     <li>Handle the new constant in {@link CommandHandler}, which dispatches
- *     commands and implements their behavior.</li>
- * </ul>
+ * Chat commands typed as "::alias args". Aliases must be lowercase and unique
+ * (duplicates throw on load). Handle new commands in {@link CommandHandler}.
  */
 enum Command
 {
 	/**
-	 * Mocks an incoming private message for testing purposes. The message is
-	 * fake, meaning it is local-only and never gets sent to the server.
+	 * Mocks an incoming private message locally.
 	 * <p>
 	 * Usage: {@code ::scpin <name> <message>}
 	 */
 	FAKE_INCOMING_MESSAGE(true, "scpin"),
 
 	/**
-	 * Starts or stops the Private tab's native alert for testing purposes.
+	 * Starts or stops the Private tab's native alert.
 	 * <p>
 	 * Usage: {@code ::scpalert <start | stop>}
 	 */
 	ALERT(true, "scpalert");
 
-	/**
-	 * Maps every alias to its command. Supports {@link #fromAlias}.
-	 */
 	private static final Map<String, Command> BY_ALIAS = new HashMap<>();
 
-	// Builds the alias lookup and throws when encountering duplicate aliases.
-	// Runs once when the enum loads, after all constants exist.
+	// Runs once on load, throws on duplicate aliases
 	static
 	{
 		for (Command command : values())
@@ -58,14 +42,8 @@ enum Command
 		}
 	}
 
-	/**
-	 * Whether the command only works in developer mode.
-	 */
 	final boolean devOnly;
 
-	/**
-	 * The lowercase names that trigger this command.
-	 */
 	private final Set<String> aliases;
 
 	Command(boolean devOnly, String... aliases)
@@ -75,11 +53,7 @@ enum Command
 	}
 
 	/**
-	 * Looks up a command by alias, ignoring case.
-	 *
-	 * @param alias the command name typed after "::"
-	 * @return the matching command, or {@code null} if the alias doesn't
-	 *         belong to this plugin
+	 * Looks up a command by alias, ignoring case, or {@code null} if not found.
 	 */
 	static Command fromAlias(String alias)
 	{
