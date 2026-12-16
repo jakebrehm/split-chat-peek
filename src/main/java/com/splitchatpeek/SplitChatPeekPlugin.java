@@ -82,7 +82,7 @@ public class SplitChatPeekPlugin extends Plugin
 		keyManager.unregisterKeyListener(peekHotkey);
 		clientThread.invoke(() ->
 		{
-			splitChatVisibility.restore();
+			splitChatVisibility.reset();
 			clearUnread();
 		});
 	}
@@ -93,9 +93,9 @@ public class SplitChatPeekPlugin extends Plugin
 	@Subscribe
 	public void onBeforeRender(BeforeRender beforeRender)
 	{
-		if (!config.hideSplitChat())
+		if (!isHidingActive())
 		{
-			splitChatVisibility.restore();
+			splitChatVisibility.reset();
 			return;
 		}
 

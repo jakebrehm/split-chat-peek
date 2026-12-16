@@ -60,7 +60,7 @@ class SplitChatVisibility
 	/**
 	 * Shows split chat again if this class hid it. Safe to call every frame.
 	 */
-	void restore()
+	private void restore()
 	{
 		if (!hiddenByPlugin)
 		{
@@ -73,6 +73,15 @@ class SplitChatVisibility
 			splitChat.setHidden(false);
 		}
 		hiddenByPlugin = false;
+	}
+
+	/**
+	 * Shows split chat if this class hid it, and ends any peek.
+	 */
+	void reset()
+	{
+		restore();
+		peeking = false;
 	}
 
 	private boolean isHoveringPrivateTab()
