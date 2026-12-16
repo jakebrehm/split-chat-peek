@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.TreeSet;
 import javax.inject.Inject;
 import javax.inject.Named;
+import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
@@ -16,6 +17,7 @@ import net.runelite.client.util.Text;
  * Runs the commands defined in {@link Command}.
  */
 @Slf4j
+@Singleton
 class CommandHandler
 {
 	@Inject
