@@ -82,12 +82,8 @@ public class SplitChatPeekPlugin extends Plugin
 		keyManager.unregisterKeyListener(peekHotkey);
 		clientThread.invoke(() ->
 		{
-			if (unreadMessages.getCount() > 0)
-			{
-				privateTabAlert.stop();
-			}
 			splitChatVisibility.restore();
-			unreadMessages.clear();
+			clearUnread();
 		});
 	}
 
@@ -104,10 +100,9 @@ public class SplitChatPeekPlugin extends Plugin
 		}
 
 		splitChatVisibility.update(isHotkeyPeeking());
-		if (splitChatVisibility.isPeeking() && unreadMessages.getCount() > 0)
+		if (splitChatVisibility.isPeeking())
 		{
-			unreadMessages.clear();
-			privateTabAlert.stop();
+			clearUnread();
 		}
 	}
 
@@ -175,11 +170,7 @@ public class SplitChatPeekPlugin extends Plugin
 			return;
 		}
 
-		if (unreadMessages.getCount() > 0)
-		{
-			unreadMessages.clear();
-			privateTabAlert.stop();
-		}
+		clearUnread();
 	}
 
 	@Subscribe
@@ -238,14 +229,7 @@ public class SplitChatPeekPlugin extends Plugin
 			return;
 		}
 
-		clientThread.invoke(() ->
-		{
-			if (unreadMessages.getCount() > 0)
-			{
-				unreadMessages.clear();
-				privateTabAlert.stop();
-			}
-		});
+		clientThread.invoke(this::clearUnread);
 	}
 
 	private boolean isSplitChatEnabled()
@@ -285,6 +269,20 @@ public class SplitChatPeekPlugin extends Plugin
 		}
 
 		return !config.disablePeekHotkeyWhileTyping() || !typingDetector.isTyping();
+	}
+
+	/**
+	 * Clears unread messages and stops the alert, if any messages are unread.
+	 */
+	private void clearUnread()
+	{
+		if (unreadMessages.getCount() == 0)
+		{
+			return;
+		}
+
+		unreadMessages.clear();
+		privateTabAlert.stop();
 	}
 
 	@Provides
