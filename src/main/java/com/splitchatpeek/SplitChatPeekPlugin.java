@@ -2,7 +2,6 @@ package com.splitchatpeek;
 
 import com.google.inject.Provides;
 import javax.inject.Inject;
-import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.ChatMessage;
@@ -22,9 +21,10 @@ import net.runelite.client.plugins.PluginDescriptor;
 /**
  * Receives RuneLite's events and decides when each helper acts.
  */
-@Slf4j
 @PluginDescriptor(
-	name = "Split Chat Peek"
+	name = "Split Chat Peek",
+	description = "Hide split private messages and peek at them on hover or hotkey",
+	tags= {"private", "message", "chat", "pm", "split", "hide", "peek", "fixed"}
 )
 public class SplitChatPeekPlugin extends Plugin
 {
