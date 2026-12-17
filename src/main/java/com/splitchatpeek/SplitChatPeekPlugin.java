@@ -24,7 +24,7 @@ import net.runelite.client.plugins.PluginDescriptor;
 @PluginDescriptor(
 	name = "Split Chat Peek",
 	description = "Hide split private messages and peek at them on hover or hotkey",
-	tags= {"private", "message", "chat", "pm", "split", "hide", "peek", "fixed"}
+	tags = {"private", "message", "chat", "pm", "split", "hide", "peek", "fixed"}
 )
 public class SplitChatPeekPlugin extends Plugin
 {
