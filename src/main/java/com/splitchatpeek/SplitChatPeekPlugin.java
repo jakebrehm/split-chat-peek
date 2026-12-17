@@ -7,8 +7,8 @@ import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.CommandExecuted;
 import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.GameTick;
 import net.runelite.api.events.MenuEntryAdded;
-import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
@@ -107,6 +107,19 @@ public class SplitChatPeekPlugin extends Plugin
 	}
 
 	/**
+	 * Clears unread messages when split chat is off. Checked each tick rather
+	 * than on change, since logins and hops briefly report it as off.
+	 */
+	@Subscribe
+	public void onGameTick(GameTick gameTick)
+	{
+		if (!isSplitChatEnabled())
+		{
+			clearUnread();
+		}
+	}
+
+	/**
 	 * Clears unread messages on logout and re-flashes the Private tab post-hop.
 	 */
 	@Subscribe
@@ -157,20 +170,6 @@ public class SplitChatPeekPlugin extends Plugin
 		{
 			privateTabAlert.start();
 		}
-	}
-
-	/**
-	 * Clears unread messages when split chat is disabled in-game.
-	 */
-	@Subscribe
-	public void onVarbitChanged(VarbitChanged varbitChanged)
-	{
-		if (varbitChanged.getVarpId() != VarPlayerID.OPTION_PM || isSplitChatEnabled())
-		{
-			return;
-		}
-
-		clearUnread();
 	}
 
 	@Subscribe
