@@ -89,7 +89,7 @@ class CommandHandler
 		if (action == null)
 		{
 			// TreeSet sorts names so the usage order is stable
-			String options = String.join(" | ", new TreeSet<>(subcommands.keySet()));
+			String options = String.join("/", new TreeSet<>(subcommands.keySet()));
 			sendUsage(alias, "<" + options + ">");
 			return;
 		}
