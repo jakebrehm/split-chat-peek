@@ -5,12 +5,14 @@
 <br>
 
 <div align="center">
-    <a href="https://runelite.net/plugin-hub/show/split-chat-peek">
-        <img alt="RuneLite Plugin Hub Installs" src="https://img.shields.io/endpoint?style=for-the-badge&color=453C32&url=https://api.runelite.net/pluginhub/shields/installs/plugin/split-chat-peek">
-    </a>
-    <a href="LICENSE">
-        <img alt="License" src="https://img.shields.io/github/license/jakebrehm/split-chat-peek?style=for-the-badge&color=453C32">
-    </a>
+    <a href="https://runelite.net/plugin-hub/show/split-chat-peek"><img
+        alt="RuneLite Plugin Hub Installs"
+        src="https://img.shields.io/endpoint?style=for-the-badge&color=453C32&url=https://api.runelite.net/pluginhub/shields/installs/plugin/split-chat-peek"
+    ></a>
+    <a href="LICENSE"><img
+        alt="License"
+        src="https://img.shields.io/github/license/jakebrehm/split-chat-peek?style=for-the-badge&color=453C32"
+    ></a>
 </div>
 
 <br>
